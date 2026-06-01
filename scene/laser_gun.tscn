@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://degagfuf3orxf"]
+
+[ext_resource type="PackedScene" uid="uid://b8muypfv46bos" path="res://scene/gun.tscn" id="1_hr7tw"]
+[ext_resource type="Script" uid="uid://dxmpdm4uhtv6c" path="res://scripts/laser.gd" id="2_4rnps"]
+
+[node name="laser_gun" unique_id=1971942671 instance=ExtResource("1_hr7tw")]
+position = Vector2(0, -1)
+script = ExtResource("2_4rnps")
+reloadTime = 0.1
+
+[node name="Pistol" parent="WeaponPivot" parent_id_path=PackedInt32Array(623924042) index="0" unique_id=990465418]
+position = Vector2(64.5, -29.5)
+scale = Vector2(1.2428571, 0.34)

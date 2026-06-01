@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://deleg04klg7r7"]
+
+[ext_resource type="Script" uid="uid://kd6qty2evmeh" path="res://scripts/mob_spawner.gd" id="1_upq8t"]
+
+[node name="mobSpawner" type="Node2D" unique_id=786722705]
+script = ExtResource("1_upq8t")
+
+[node name="spawnTimer" type="Timer" parent="." unique_id=927300022]

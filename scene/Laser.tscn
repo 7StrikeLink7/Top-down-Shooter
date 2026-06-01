@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://icxc8ylxkpxx"]
+
+[ext_resource type="PackedScene" uid="uid://ddokmxxbm2hno" path="res://scene/bullet.tscn" id="1_l8r4h"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fxn2y"]
+radius = 14.003025
+height = 76.0
+
+[node name="Laser" unique_id=1112256249 instance=ExtResource("1_l8r4h")]
+SPEED = 2000.0
+RANGE = 500.0
+DMG = 0.3
+
+[node name="Projectile" parent="." index="0" unique_id=1687445913]
+position = Vector2(-30.999996, 0)
+scale = Vector2(2.24, 1)
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=573127016]
+position = Vector2(-11.000001, 0)
+rotation = 1.5677052
+shape = SubResource("CapsuleShape2D_fxn2y")

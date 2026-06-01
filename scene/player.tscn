@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bsd3ntewdf6ue"]
+
+[ext_resource type="Script" uid="uid://cl7eih8r8h1m0" path="res://scripts/player.gd" id="1_hjaqi"]
+[ext_resource type="PackedScene" uid="uid://pbmyh1qru7p" path="res://characters/happy_boo/happy_boo.tscn" id="1_xo3ru"]
+[ext_resource type="PackedScene" uid="uid://b8muypfv46bos" path="res://scene/gun.tscn" id="3_fvtld"]
+[ext_resource type="PackedScene" uid="uid://degagfuf3orxf" path="res://scene/laser_gun.tscn" id="4_ct4mp"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qug0s"]
+radius = 31.0
+height = 62.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fvtld"]
+radius = 37.01351
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fvtld"]
+bg_color = Color(0.94303924, 0.40672687, 0.34259585, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ct4mp"]
+bg_color = Color(0.34512708, 0.6980826, 0.2185618, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Player" type="CharacterBody2D" unique_id=1142697719]
+script = ExtResource("1_hjaqi")
+
+[node name="HappyBoo" parent="." unique_id=1091727253 instance=ExtResource("1_xo3ru")]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1640295100]
+position = Vector2(0, -9)
+shape = SubResource("CapsuleShape2D_qug0s")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1811026439]
+
+[node name="gun" parent="." unique_id=1971942671 instance=ExtResource("3_fvtld")]
+
+[node name="hurtbox" type="Area2D" parent="." unique_id=1018715415]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=364368722]
+shape = SubResource("CircleShape2D_fvtld")
+debug_color = Color(0.9434078, 1.0685027e-05, 0.60400355, 0.41960785)
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1779243747]
+unique_name_in_owner = true
+offset_left = -56.0
+offset_top = 31.0
+offset_right = 65.0
+offset_bottom = 58.0
+theme_override_styles/background = SubResource("StyleBoxFlat_fvtld")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ct4mp")
+value = 100.0
+show_percentage = false
+
+[node name="laser_gun" parent="." unique_id=303026541 instance=ExtResource("4_ct4mp")]
+position = Vector2(0, -64)
+
+[connection signal="health_depleted" from="." to="." method="_on_health_depleted"]

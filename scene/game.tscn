@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://65a8ysrq7bk7"]
+
+[ext_resource type="PackedScene" uid="uid://bsd3ntewdf6ue" path="res://scene/player.tscn" id="1_5kiuu"]
+[ext_resource type="Script" uid="uid://cnfsddi8jcoyb" path="res://scene/game.gd" id="1_xwcet"]
+[ext_resource type="PackedScene" uid="uid://bgn0y1v1rim7y" path="res://scene/tree.tscn" id="2_dbls1"]
+[ext_resource type="PackedScene" uid="uid://yhk24hwbvd3d" path="res://scene/mob.tscn" id="3_33cqm"]
+
+[sub_resource type="Curve2D" id="Curve2D_p1ry8"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -337, -317, 0, 0, 0, 0, 2299, -313, 0, 0, 0, 0, 2317, 1366, 0, 0, 0, 0, -367, 1370, 0, 0, 0, 0, -355, -335)
+}
+point_count = 5
+
+[node name="Game" type="Node2D" unique_id=684567247]
+y_sort_enabled = true
+script = ExtResource("1_xwcet")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1948653173]
+layer = -1
+
+[node name="can" type="ColorRect" parent="CanvasLayer" unique_id=1727493464]
+offset_right = 1915.0
+offset_bottom = 1076.0
+
+[node name="Player" parent="." unique_id=1142697719 instance=ExtResource("1_5kiuu")]
+position = Vector2(950, 589)
+
+[node name="Path2D" type="Path2D" parent="Player" unique_id=370745670]
+position = Vector2(-950, -589)
+curve = SubResource("Curve2D_p1ry8")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Player/Path2D" unique_id=537021260]
+unique_name_in_owner = true
+position = Vector2(-337, -317)
+rotation = 0.0015174496
+
+[node name="Tree" parent="." unique_id=927392154 instance=ExtResource("2_dbls1")]
+position = Vector2(230, 198)
+
+[node name="Tree2" parent="." unique_id=24507301 instance=ExtResource("2_dbls1")]
+position = Vector2(310, 135)
+
+[node name="Tree3" parent="." unique_id=2014785771 instance=ExtResource("2_dbls1")]
+position = Vector2(396, 198)
+
+[node name="Tree4" parent="." unique_id=477332952 instance=ExtResource("2_dbls1")]
+position = Vector2(263, 837)
+
+[node name="Tree5" parent="." unique_id=1653295674 instance=ExtResource("2_dbls1")]
+position = Vector2(1255, 262)
+
+[node name="Tree6" parent="." unique_id=312325245 instance=ExtResource("2_dbls1")]
+position = Vector2(1281, 791)
+
+[node name="Tree7" parent="." unique_id=1929116471 instance=ExtResource("2_dbls1")]
+position = Vector2(1024, 893)
+
+[node name="Tree8" parent="." unique_id=1332841047 instance=ExtResource("2_dbls1")]
+position = Vector2(854, 97)
+
+[node name="Tree9" parent="." unique_id=488570688 instance=ExtResource("2_dbls1")]
+position = Vector2(993, 97)
+
+[node name="Tree10" parent="." unique_id=480464797 instance=ExtResource("2_dbls1")]
+position = Vector2(1136, 874)
+
+[node name="Tree11" parent="." unique_id=2108487379 instance=ExtResource("2_dbls1")]
+position = Vector2(1224, 841)
+
+[node name="Tree12" parent="." unique_id=617327171 instance=ExtResource("2_dbls1")]
+position = Vector2(342, 741)
+
+[node name="Tree13" parent="." unique_id=675141375 instance=ExtResource("2_dbls1")]
+position = Vector2(460, 673)
+
+[node name="Tree14" parent="." unique_id=1067023496 instance=ExtResource("2_dbls1")]
+position = Vector2(565, 779)
+
+[node name="Tree15" parent="." unique_id=1878998628 instance=ExtResource("2_dbls1")]
+position = Vector2(662, 860)
+
+[node name="Mob" parent="." unique_id=1557805280 instance=ExtResource("3_33cqm")]
+position = Vector2(128, 400)
+
+[node name="Mob2" parent="." unique_id=1024939497 instance=ExtResource("3_33cqm")]
+position = Vector2(1473, 123)
+
+[node name="Timer" type="Timer" parent="." unique_id=1432411728]
+wait_time = 0.3
+autostart = true
+
+[node name="GameOver" type="CanvasLayer" parent="." unique_id=186437813]
+unique_name_in_owner = true
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="GameOver" unique_id=1422280712]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18431373, 0, 0.8627451, 0.6156863)
+
+[node name="Label" type="Label" parent="GameOver/ColorRect" unique_id=1788308564]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -11.5
+offset_right = 46.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 156
+text = "GAME OVER"
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
